@@ -1,0 +1,16 @@
+---
+import { site } from "../data/site";
+const items = [
+  { label: "projects", href: "/#projects" },
+  { label: "about", href: "/#about" },
+  { label: "contact", href: "/#contact" },
+];
+---
+<header class="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur">
+  <nav class="container-content flex h-16 items-center justify-between">
+    <a href="/" class="font-mono text-small text-text">~/<span class="text-accent">{site.handle}</span></a>
+    <ul class="flex gap-5 font-mono text-small text-muted sm:gap-6">
+      {items.map((i) => <li><a href={i.href} class="transition hover:text-accent">{i.label}</a></li>)}
+    </ul>
+  </nav>
+</header>

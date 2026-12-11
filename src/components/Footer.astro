@@ -1,0 +1,10 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-border">
+  <div class="container-content flex h-16 items-center justify-between font-mono text-small text-subtle">
+    <span>© {year} {site.name}</span>
+    <span>built with astro + tailwind</span>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+// One page per Markdown file in src/content/projects/
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, date, type, tech, github, demo, team, role } = project.data;
+const { Content } = await render(project);
+---
+<Base title={title} description={summary}>
+  <article class="container-content py-20">
+    <a href="/#projects" class="font-mono text-small text-muted transition hover:text-accent">← back to projects</a>
+    <header class="mt-10 border-b border-border pb-10">
+      <p class="section-title">{[date, type, team && "team project"].filter(Boolean).join(" · ")}</p>
+      <h1 class="max-w-3xl">{title}</h1>
+      <p class="mt-4 max-w-prose text-body">{summary}</p>
+      {role && (
+        <div class="mt-6 max-w-prose rounded-md border-l-2 border-accent bg-surface px-4 py-3">
+          <p class="font-mono text-label text-accent uppercase">my role</p>
+          <p class="mt-1 text-small text-text">{role}</p>
+        </div>
+      )}
+      <div class="mt-6 flex flex-wrap gap-2">{tech.map((t) => <span class="tag">{t}</span>)}</div>
+      {(github || demo) && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          {demo && <a href={demo} class="btn-primary" target="_blank" rel="noopener">Live demo ↗</a>}
+          {github && <a href={github} class="btn-ghost" target="_blank" rel="noopener">Source code ↗</a>}
+        </div>
+      )}
+    </header>
+    <div class="prose-dark mt-10">
+      <Content />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { project: CollectionEntry<"projects"> }
+const { project } = Astro.props;
+const { title, summary, date, type, tech, team } = project.data;
+---
+<a href={`/projects/${project.id}`} class="card group block">
+  <p class="font-mono text-label text-subtle uppercase">{[date, type, team && "team project"].filter(Boolean).join(" · ")}</p>
+  <h3 class="mt-2 transition group-hover:text-accent">{title} <span class="inline-block transition group-hover:translate-x-1">→</span></h3>
+  <p class="mt-2 text-small">{summary}</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    {tech.map((t) => <span class="tag">{t}</span>)}
+  </div>
+</a>

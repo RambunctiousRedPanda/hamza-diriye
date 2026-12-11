@@ -1,0 +1,126 @@
+/* Portfolio design system — "dark & techy" (Tailwind v4)
+   All design tokens live in @theme below. Change a value here and
+   every class that uses it (bg-surface, text-accent, …) updates. */
+@import "tailwindcss";
+
+@theme {
+  /* ── COLORS ─────────────────────────────────────────── */
+  --color-bg: #0A0C10;          /* page background */
+  --color-surface: #11151B;     /* cards, nav */
+  --color-surface-2: #181D25;   /* raised / hover surfaces */
+  --color-border: #252B36;      /* hairlines, dividers */
+  --color-text: #E6EAF0;        /* primary text */
+  --color-muted: #8A93A3;       /* secondary text */
+  --color-subtle: #5B6372;      /* decorative only: dates, icons */
+  --color-accent: #2DD4BF;      /* links, buttons, highlights */
+  --color-accent-hover: #5EEAD4;
+  --color-accent-ink: #04201C;  /* text on top of accent */
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+
+  /* ── FONTS ──────────────────────────────────────────── */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── TYPE SCALE ─────────────────────────────────────── */
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  /* ── LAYOUT, SHAPE, EFFECTS ─────────────────────────── */
+  --container-content: 72rem;   /* max-w-content */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-glow: 0 0 0 1px rgb(45 212 191 / 0.35), 0 0 24px -4px rgb(45 212 191 / 0.35);
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --default-transition-duration: 180ms;
+}
+
+/* Background effects */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@utility bg-accent-fade {
+  background-image: radial-gradient(600px circle at 50% 0%, rgb(45 212 191 / 0.12), transparent 70%);
+}
+
+/* ── BASE: defaults for raw HTML tags ─────────────────── */
+@layer base {
+  html { @apply bg-bg font-sans text-text antialiased; color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply text-body; }
+  h1, h2, h3 { @apply font-display text-text; }
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  p { @apply text-muted; }
+  code { @apply font-mono text-[0.9em] text-accent; }
+  ::selection { @apply bg-accent/30 text-text; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+/* ── COMPONENTS: reusable classes ─────────────────────── */
+@layer components {
+  .container-content { @apply mx-auto max-w-content px-6; }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-medium text-accent-ink transition
+           hover:bg-accent-hover hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 font-medium text-text transition
+           hover:border-accent hover:text-accent;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-surface p-6 shadow-card transition
+           hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-2;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-sm border border-border bg-surface-2 px-2 py-0.5 font-mono text-label text-muted uppercase;
+  }
+  .link {
+    @apply text-accent underline decoration-accent/30 underline-offset-4 transition hover:text-accent-hover hover:decoration-accent-hover;
+  }
+  .section-title { @apply mb-3 font-mono text-label text-accent uppercase; }
+
+  /* Long-form text from Markdown (project write-ups) */
+  .prose-dark { @apply max-w-prose space-y-5 text-muted; }
+  .prose-dark h2 { @apply mt-10 text-h2; }
+  .prose-dark h3 { @apply mt-8 text-h3; }
+  .prose-dark a { @apply text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent-hover; }
+  .prose-dark ul { @apply list-disc space-y-2 pl-5; }
+  .prose-dark ol { @apply list-decimal space-y-2 pl-5; }
+  .prose-dark pre { @apply overflow-x-auto rounded-lg border border-border bg-surface p-5 text-small; }
+  .prose-dark img { @apply rounded-lg border border-border; }
+  .prose-dark strong { @apply text-text; }
+  .prose-dark table { @apply w-full border-collapse text-small; }
+  .prose-dark th { @apply border-b border-border py-2 pr-4 text-left font-mono text-label text-subtle uppercase; }
+  .prose-dark td { @apply border-b border-border py-3 pr-4 align-top; }
+  .prose-dark td:first-child { @apply text-text; }
+}
