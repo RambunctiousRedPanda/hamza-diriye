@@ -14,7 +14,7 @@ const { Content } = await render(project);
 ---
 <Base title={title} description={summary}>
   <article class="container-content py-20">
-    <a href="/#projects" class="font-mono text-small text-muted transition hover:text-accent">← back to projects</a>
+    <a href="/#work" class="font-mono text-small text-muted transition hover:text-accent">← back to projects</a>
     <header class="mt-10 border-b border-border pb-10">
       <p class="section-title">{[date, type, team && "team project"].filter(Boolean).join(" · ")}</p>
       <h1 class="max-w-3xl">{title}</h1>

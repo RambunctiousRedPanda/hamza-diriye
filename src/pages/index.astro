@@ -1,98 +1,126 @@
 ---
-import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import Marquee from "../components/Marquee.astro";
+import FeaturedProject from "../components/FeaturedProject.astro";
+import Interests from "../components/Interests.astro";
 import { site } from "../data/site";
 
-const projects = (await getCollection("projects", (p) => p.data.featured))
-  .sort((a, b) => a.data.order - b.data.order);
-// Empty "coming soon" slots so the grid always shows at least 3 cards
-const emptySlots = Math.max(0, 3 - projects.length);
+const ziptrip = await getEntry("projects", "ziptrip");
 const { links } = site;
+
+// Split the name into letters for the staggered hero animation
+let i = 0;
+const nameLines = site.name.split(" ").map((word) => [...word].map((ch) => ({ ch, i: i++ })));
 ---
-<Base>
+<Base loader>
   <!-- HERO -->
-  <section class="relative overflow-hidden border-b border-border">
-    <div class="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
-    <div class="bg-accent-fade absolute inset-0"></div>
-    <div class="container-content relative py-24 sm:py-32">
-      <p class="section-title">// {site.role.toLowerCase()}</p>
-      <h1 class="max-w-3xl text-display">
-        Hi, I'm {site.name}. <span class="text-accent">{site.tagline}</span>
+  <section
+    class="relative overflow-hidden"
+    data-spotlight
+    style="background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 35%), rgb(45 212 191 / 0.11), transparent 60%);"
+  >
+    <div class="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_30%,transparent)]" aria-hidden="true"></div>
+    <div class="container-content relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16">
+      <div class="flex flex-wrap items-center justify-between gap-4" data-reveal>
+        <p class="font-mono text-small text-accent">// cs student @ university of guelph</p>
+        {site.status && (
+          <p class="flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-label text-success">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-success"></span>{site.status}
+          </p>
+        )}
+      </div>
+
+      <h1 class="mt-8 text-[clamp(4rem,14vw,11rem)] leading-[0.86] font-bold tracking-[-0.045em]" aria-label={site.name}>
+        {nameLines.map((letters, li) => (
+          <span class="block overflow-hidden pb-[0.06em]" aria-hidden="true">
+            {letters.map(({ ch, i }) => <span class="hero-letter" style={`--i:${i}`}>{ch}</span>)}
+            {li === nameLines.length - 1 && <span class="hero-letter text-accent" style={`--i:${i}`}>.</span>}
+          </span>
+        ))}
       </h1>
-      <p class="mt-6 max-w-prose">{site.intro}</p>
-      {site.status && (
-        <p class="mt-6 flex items-center gap-2 font-mono text-small text-success">
-          <span class="h-2 w-2 animate-pulse rounded-full bg-success"></span>{site.status}
-        </p>
-      )}
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#projects" class="btn-primary">View projects →</a>
-        <a href="#contact" class="btn-ghost">Get in touch</a>
+
+      <div class="mt-10 grid items-end gap-8 md:grid-cols-[1fr_auto]">
+        <div data-reveal style="--d:200ms">
+          <p class="font-display text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug text-text">{site.tagline}</p>
+          <p class="mt-3 max-w-xl">{site.intro}</p>
+        </div>
+        <div class="flex flex-wrap gap-3" data-reveal style="--d:300ms">
+          <a href="#work" class="btn-primary">See my work ↓</a>
+          <a href="#contact" class="btn-ghost">Get in touch</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="container-content space-y-28 py-24">
-    <!-- PROJECTS -->
-    <section id="projects" class="scroll-mt-24">
-      <p class="section-title">// 01 — projects</p>
-      <h2>Selected work</h2>
-      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => <ProjectCard project={p} />)}
-        {Array.from({ length: emptySlots }).map(() => (
-          <div class="flex min-h-48 flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center">
-            <p class="font-mono text-label text-subtle uppercase">// coming soon</p>
-            <p class="mt-2 text-small text-subtle">New project in progress</p>
-          </div>
-        ))}
-      </div>
-    </section>
+  <Marquee items={site.marquee} />
+
+  <div class="container-content space-y-36 py-28">
+    {ziptrip && <FeaturedProject project={ziptrip} index="01" />}
 
     <!-- ABOUT -->
-    <section id="about" class="scroll-mt-24 grid gap-12 lg:grid-cols-[1fr_22rem]">
-      <div>
-        <p class="section-title">// 02 — about</p>
-        <h2>About me</h2>
-        <div class="mt-6 max-w-prose space-y-4">
-          {site.about.map((para) => <p>{para}</p>)}
+    <section id="about" class="relative scroll-mt-24">
+      <span class="outline-text pointer-events-none absolute -top-20 right-0 font-display text-[clamp(7rem,18vw,14rem)] leading-none font-bold select-none" data-parallax="0.12" aria-hidden="true">02</span>
+      <p class="section-title" data-reveal>// 02 — about</p>
+      <div class="grid gap-12 lg:grid-cols-[1fr_22rem]">
+        <div>
+          <h2 data-reveal>Code meets business.</h2>
+          <div class="mt-6 max-w-prose space-y-4">
+            {site.about.map((para, n) => <p data-reveal style={`--d:${80 + n * 80}ms`}>{para}</p>)}
+          </div>
+          <h3 class="mt-12" data-reveal>Education</h3>
+          <ol class="mt-4 space-y-6 border-l border-border pl-6">
+            {site.education.map((e) => (
+              <li class="relative" data-reveal>
+                <span class="absolute top-2 -left-[29px] h-2 w-2 rounded-full bg-accent"></span>
+                <p class="font-mono text-label text-subtle uppercase">{e.period}</p>
+                <p class="mt-1 font-display text-text">{e.program} · <span class="text-muted">{e.school}</span></p>
+                <p class="mt-1 text-small">{e.summary}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <h3 class="mt-12">Education</h3>
-        <ol class="mt-4 space-y-6 border-l border-border pl-6">
-          {site.education.map((e) => (
-            <li class="relative">
-              <span class="absolute top-2 -left-[29px] h-2 w-2 rounded-full bg-accent"></span>
-              <p class="font-mono text-label text-subtle uppercase">{e.period}</p>
-              <p class="mt-1 font-display text-text">{e.program} · <span class="text-muted">{e.school}</span></p>
-              <p class="mt-1 text-small">{e.summary}</p>
-            </li>
-          ))}
-        </ol>
+        <aside class="h-fit rounded-lg border border-border bg-surface p-6" data-reveal style="--d:150ms">
+          <p class="font-mono text-label text-subtle uppercase">stack</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {site.skills.map((s) => <span class="tag">{s}</span>)}
+          </div>
+          <p class="mt-6 font-mono text-label text-subtle uppercase">based in</p>
+          <p class="mt-2 text-small text-text">{site.location}</p>
+          <p class="mt-6 font-mono text-label text-subtle uppercase">résumé</p>
+          {links.resume
+            ? <a href={links.resume} class="btn-ghost mt-3 w-full justify-center" target="_blank">Download résumé ↓</a>
+            : <p class="mt-2 text-small text-subtle">Coming soon</p>}
+        </aside>
       </div>
-      <aside class="h-fit rounded-lg border border-border bg-surface p-6">
-        <p class="font-mono text-label text-subtle uppercase">stack</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          {site.skills.map((s) => <span class="tag">{s}</span>)}
-        </div>
-        <p class="mt-6 font-mono text-label text-subtle uppercase">based in</p>
-        <p class="mt-2 text-small text-text">{site.location}</p>
-        <p class="mt-6 font-mono text-label text-subtle uppercase">résumé</p>
-        {links.resume
-          ? <a href={links.resume} class="btn-ghost mt-3 w-full justify-center" target="_blank">Download résumé ↓</a>
-          : <p class="mt-2 text-small text-subtle">Coming soon</p>}
-      </aside>
     </section>
+  </div>
+
+  <!-- Giant text that slides sideways as you scroll -->
+  <div class="overflow-hidden py-6" aria-hidden="true">
+    <div class="relative">
+      <p class="outline-text font-display text-[clamp(4rem,13vw,10rem)] leading-none font-bold whitespace-nowrap [-webkit-text-stroke-color:var(--color-subtle)]" data-pan="0.6">
+        AI <span class="text-accent [-webkit-text-stroke:0]">×</span> BUSINESS <span class="text-accent [-webkit-text-stroke:0]">×</span> SOFTWARE <span class="text-accent [-webkit-text-stroke:0]">×</span> AI
+      </p>
+    </div>
+  </div>
+
+  <div class="container-content space-y-36 py-28">
+    <Interests index="03" />
 
     <!-- CONTACT -->
-    <section id="contact" class="scroll-mt-24 rounded-lg border border-border bg-surface p-8 sm:p-12">
-      <p class="section-title">// 03 — contact</p>
-      <h2>Let's work together.</h2>
-      <p class="mt-4 max-w-prose">I'm looking for a summer internship in software development, AI or tech-driven business. The best way to reach me is by email.</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={`mailto:${links.email}`} class="btn-primary">{links.email}</a>
-        {links.github && <a href={links.github} class="btn-ghost" target="_blank" rel="noopener">GitHub</a>}
-        {links.linkedin && <a href={links.linkedin} class="btn-ghost" target="_blank" rel="noopener">LinkedIn</a>}
-        {links.resume && <a href={links.resume} class="btn-ghost" target="_blank">Résumé</a>}
+    <section id="contact" class="relative scroll-mt-24 overflow-hidden rounded-lg border border-border bg-surface p-8 sm:p-14" data-reveal>
+      <div class="bg-accent-fade absolute inset-0" aria-hidden="true"></div>
+      <div class="relative">
+        <p class="section-title">// 04 — contact</p>
+        <h2 class="text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-bold tracking-tight">Let's work<br />together<span class="text-accent">.</span></h2>
+        <p class="mt-6 max-w-prose">I'm looking for a summer internship in software development, AI or tech-driven business. The best way to reach me is by email.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`mailto:${links.email}`} class="btn-primary">{links.email}</a>
+          {links.github && <a href={links.github} class="btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>}
+          {links.linkedin && <a href={links.linkedin} class="btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>}
+          {links.resume && <a href={links.resume} class="btn-ghost" target="_blank">Résumé</a>}
+        </div>
       </div>
     </section>
   </div>

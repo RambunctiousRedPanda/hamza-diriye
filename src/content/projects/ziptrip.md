@@ -7,6 +7,15 @@ tech: [React, Vite, Node.js, Express, Firebase, Gemini API]
 team: true
 role: Built the React frontend for creating trips and checking off packing items, and set up Firebase Authentication and the Firestore database that saves trips and checklist progress.
 github: https://github.com/AyomideAw/ZipTrip
+highlights:
+  - title: AI packing lists
+    text: Gemini builds a checklist from the destination, trip purpose and live weather.
+  - title: Saved progress
+    text: Trips and checked-off items persist in Firestore across sessions.
+  - title: Secure sign-in
+    text: Google and email login through Firebase Authentication.
+  - title: Activity ideas
+    text: Suggests things to do at the destination using Google Places data.
 order: 1
 # demo: https://...   ← add a live demo link here
 ---

@@ -1,0 +1,31 @@
+---
+// Terminal-style boot screen. Shows once per browser tab, ~2s, click to skip.
+const lines = [
+  { text: "booting hamza.diriye", ok: false, t: 0 },
+  { text: "loading projects ........", ok: true, t: 300 },
+  { text: "loading ai × business ...", ok: true, t: 600 },
+  { text: "loading side quests .....", ok: true, t: 900 },
+];
+---
+<div class="loader fixed inset-0 z-50 flex-col items-center justify-center bg-bg" aria-hidden="true">
+  <div class="bg-grid absolute inset-0 opacity-60"></div>
+  <div class="relative w-[min(26rem,85vw)] font-mono text-small">
+    {lines.map((l) => (
+      <p class="loader-line text-muted" style={`--t:${l.t}ms`}>
+        <span class="text-accent">&gt;</span> {l.text}{l.ok && <span class="text-success"> ok</span>}
+      </p>
+    ))}
+    <p class="loader-line mt-2 text-text" style="--t:1150ms"><span class="text-accent">&gt;</span> ready_</p>
+    <div class="mt-6 h-px w-full bg-border">
+      <div class="loader-bar h-px w-full bg-accent shadow-glow"></div>
+    </div>
+    <p class="mt-3 text-label text-subtle">click anywhere to skip</p>
+  </div>
+</div>
+<script>
+  const el = document.querySelector(".loader");
+  el?.addEventListener("click", () => el.classList.add("skip"));
+  el?.addEventListener("animationend", (e) => {
+    if (e.animationName === "loader-out") el.remove();
+  });
+</script>

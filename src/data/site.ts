@@ -16,6 +16,29 @@ export const site = {
 
   skills: ["Python", "Java", "C", "JavaScript", "React", "HTML", "CSS", "Node.js", "Firebase"],
 
+  // Words that scroll across the marquee band under the hero
+  marquee: ["Applied AI", "Software Engineering", "Tech × Business", "React", "Python", "Java", "Firebase", "Building things people use"],
+
+  // "Off the clock" section — update nowPlaying / watching as they change
+  interests: {
+    nowPlaying: { title: "Cyberpunk 2077", tag: "action RPG" },
+    games: [
+      { title: "League of Legends", tag: "MOBA" },
+      { title: "Valorant", tag: "tactical shooter" },
+      { title: "Elden Ring", tag: "action RPG" },
+      { title: "Persona series", tag: "JRPG" },
+    ],
+    watching: [
+      { title: "Monogatari series", tag: "supernatural · mystery" },
+      { title: "Psycho-Pass", tag: "sci-fi · crime thriller" },
+      { title: "Fruits Basket", tag: "drama · slice of life" },
+    ],
+    sports: [
+      { title: "Basketball", icon: "🏀" },
+      { title: "MMA", icon: "🥊" },
+    ],
+  },
+
   education: [
     {
       school: "University of Guelph",

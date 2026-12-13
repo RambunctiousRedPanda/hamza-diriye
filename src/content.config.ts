@@ -13,6 +13,7 @@ const projects = defineCollection({
     tech: z.array(z.string()),
     team: z.boolean().default(false), // true = shows a "team project" label
     role: z.string().optional(),      // your part, shown on the project page
+    highlights: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     github: z.string().url().optional(),
     demo: z.string().url().optional(),
     featured: z.boolean().default(true),
