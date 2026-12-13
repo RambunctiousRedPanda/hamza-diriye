@@ -35,23 +35,46 @@ const card = (c: string) => `background: linear-gradient(135deg, ${c}26, transpa
 
   <!-- GAMES -->
   <div id="panel-games" role="tabpanel" aria-labelledby="tab-games" class="mt-8 grid gap-4 lg:grid-cols-[1.1fr_1fr]" data-reveal>
-    <div class="relative overflow-hidden rounded-lg border p-6 sm:p-8" style="background: linear-gradient(135deg, #FCEE0A1f, transparent 55%), linear-gradient(315deg, #00F0FF14, transparent 50%), var(--color-surface); border-color:#FCEE0A40;">
-      <div class="flex items-center gap-3">
-        <span class="eq flex h-4 items-end gap-0.5" aria-hidden="true">
-          <span class="h-full w-1 bg-[#FCEE0A]"></span><span class="h-full w-1 bg-[#FCEE0A]"></span><span class="h-full w-1 bg-[#FCEE0A]"></span><span class="h-full w-1 bg-[#FCEE0A]"></span>
+    <!-- Now playing: framed like a game HUD -->
+    <div class="relative flex min-h-64 flex-col justify-between overflow-hidden rounded-lg border p-7 sm:p-9" style="background: linear-gradient(135deg, #FCEE0A1a, transparent 55%), linear-gradient(315deg, #00F0FF12, transparent 50%), var(--color-surface); border-color:#FCEE0A33;">
+      <span class="absolute top-3 left-3 h-5 w-5 border-t-2 border-l-2 border-[#FCEE0A]" aria-hidden="true"></span>
+      <span class="absolute top-3 right-3 h-5 w-5 border-t-2 border-r-2 border-[#FCEE0A]" aria-hidden="true"></span>
+      <span class="absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-[#FCEE0A]" aria-hidden="true"></span>
+      <span class="absolute right-3 bottom-3 h-5 w-5 border-r-2 border-b-2 border-[#FCEE0A]" aria-hidden="true"></span>
+      <div class="flex items-center gap-3 text-[#FCEE0A]">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 7.5h11a4.5 4.5 0 0 1 4.4 5.4l-.4 2a2.8 2.8 0 0 1-4.9 1.1L15 14.5H9l-1.6 1.5a2.8 2.8 0 0 1-4.9-1.1l-.4-2a4.5 4.5 0 0 1 4.4-5.4z" />
+          <path d="M7.5 10v3M6 11.5h3" stroke-linecap="round" />
+          <circle cx="16" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="17.8" cy="12.5" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+        <p class="font-mono text-label uppercase">now playing</p>
+        <span class="ml-auto flex items-center gap-1.5 font-mono text-label text-muted uppercase">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FCEE0A]"></span>in progress
         </span>
-        <p class="font-mono text-label text-[#FCEE0A] uppercase">now playing</p>
       </div>
-      <p class="mt-10 font-display text-[clamp(2rem,4.5vw,3.25rem)] leading-none font-bold text-text">{nowPlaying.title}</p>
-      <p class="mt-3 font-mono text-label text-muted uppercase">{nowPlaying.tag}</p>
+      <div class="mt-10">
+        <p class="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-none font-bold text-text">{nowPlaying.title}</p>
+        <p class="mt-3 font-mono text-label text-muted uppercase">{nowPlaying.tag}</p>
+      </div>
     </div>
-    <div class="grid grid-cols-2 gap-4">
-      {games.map((g, i) => (
-        <div class="rounded-lg border p-5 transition hover:-translate-y-0.5" style={card(gameColors[i % gameColors.length])}>
-          <p class="font-mono text-label text-subtle uppercase">{g.tag}</p>
-          <p class="mt-6 font-display text-text">{g.title}</p>
-        </div>
-      ))}
+
+    <!-- All-time favourites, styled like a leaderboard -->
+    <div class="overflow-hidden rounded-lg border border-border bg-surface">
+      <p class="border-b border-border px-5 py-3 font-mono text-label text-subtle uppercase">all-time favourites</p>
+      <ol>
+        {games.map((g, i) => {
+          const c = gameColors[i % gameColors.length];
+          return (
+            <li class="group relative flex items-center gap-4 border-b border-border px-5 py-4 transition last:border-0 hover:bg-surface-2">
+              <span class="absolute inset-y-0 left-0 w-0.5 opacity-60 transition group-hover:opacity-100" style={`background:${c}`} aria-hidden="true"></span>
+              <span class="font-mono text-small" style={`color:${c}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span class="font-display text-text">{g.title}</span>
+              <span class="ml-auto font-mono text-label text-subtle uppercase">{g.tag}</span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   </div>
 
